@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本約與預約之法律分析 — 謝秉錡律師事務所</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1B2A4A;
+            --navy-light: #2C3E6B;
+            --gold: #C8A96E;
+            --gold-light: #E8D5A8;
+            --cream: #F5F0E8;
+            --cream-dark: #EDE5D8;
+            --text-dark: #1A1A2E;
+            --text-body: #3D3D5C;
+            --text-muted: #6B6B8D;
+            --white: #FFFFFF;
+            --border: #D4C9B8;
+            --accent-red: #8B2635;
+            --accent-teal: #1A5F6A;
+            --shadow: 0 4px 24px rgba(27,42,74,0.10);
+            --shadow-lg: 0 12px 48px rgba(27,42,74,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--text-body);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== Navigation ===== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(27,42,74,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--gold);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-bar .logo {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-bar .slide-counter {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--gold-light);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(200,169,110,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .nav-dot.active {
+            background: var(--gold);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .nav-dot:hover {
+            background: rgba(200,169,110,0.6);
+        }
+
+        /* ===== Slide Sections ===== */
+        .slide-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 2rem 2rem;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide-inner {
+            max-width: 1000px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-inner.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Hero Slide ===== */
+        .hero-slide {
+            background: linear-gradient(135deg, #1B2A4A 0%, #2C3E6B 40%, #1A3A5C 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(200,169,110,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content .firm-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-content h1 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-content h1 span {
+            display: block;
+            font-size: 0.45em;
+            font-weight: 400;
+            color: var(--gold-light);
+            margin-top: 0.5rem;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-content .subtitle {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--gold-light);
+            margin-top: 1.5rem;
+            font-weight: 400;
+        }
+
+        /* Decorative corner elements */
+        .corner-decor {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-color: rgba(200,169,110,0.2);
+            border-style: solid;
+            border-width: 0;
+        }
+        .corner-decor.tl { top: 40px; left: 40px; border-top-width: 2px; border-left-width: 2px; }
+        .corner-decor.tr { top: 40px; right: 40px; border-top-width: 2px; border-right-width: 2px; }
+        .corner-decor.bl { bottom: 40px; left: 40px; border-bottom-width: 2px; border-left-width: 2px; }
+        .corner-decor.br { bottom: 40px; right: 40px; border-bottom-width: 2px; border-right-width: 2px; }
+
+        /* ===== Section Slide ===== */
+        .section-slide {
+            background: var(--cream);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-number {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            min-width: 60px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem 0 0;
+        }
+
+        /* ===== Content Cards ===== */
+        .content-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--gold);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .content-card .card-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-card h3 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .content-card p {
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-card ul li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .content-card ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* ===== Case Card ===== */
+        .case-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-red);
+        }
+
+        .case-card .case-id {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 0.8rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .case-card .case-text {
+            line-height: 1.9;
+            font-size: 0.93rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-card .case-conclusion {
+            background: rgba(139,38,53,0.06);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--accent-red);
+            font-size: 0.95rem;
+        }
+
+        /* ===== Highlight Box ===== */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border-radius: 8px;
+            padding: 2rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .highlight-box .quote-mark {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box .quote-text {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .highlight-box .quote-source {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            font-weight: 500;
+        }
+
+        /* ===== Two Column ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        /* ===== Comparison Table ===== */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-table thead th {
+            background: var(--navy);
+            color: var(--white);
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 600;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table thead th:first-child {
+            border-right: 2px solid var(--gold);
+        }
+
+        .comparison-table tbody td {
+            padding: 1rem 1.25rem;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.93rem;
+            line-height: 1.7;
+            vertical-align: top;
+        }
+
+        .comparison-table tbody td:first-child {
+            font-weight: 600;
+            color: var(--accent-red);
+            background: rgba(139,38,53,0.03);
+            border-right: 1px solid var(--border);
+            min-width: 120px;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ===== Key Points Grid ===== */
+        .key-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .key-points { grid-template-columns: 1fr; }
+        }
+
+        .key-point {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 3px solid var(--gold);
+        }
+
+        .key-point .point-number {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--gold);
+            opacity: 0.4;
+            position: absolute;
+            top: 0.75rem;
+            right: 1rem;
+        }
+
+        .key-point h4 {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .key-point p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* ===== Evolution Timeline ===== */
+        .evolution-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        @media (max-width: 768px) {
+            .evolution-container { grid-template-columns: 1fr; }
+            .evolution-divider { display: none; }
+        }
+
+        .evolution-side {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .evolution-side.early {
+            border-top: 3px solid var(--accent-red);
+        }
+
+        .evolution-side.current {
+            border-top: 3px solid var(--accent-teal);
+        }
+
+        .evolution-side .side-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            margin-bottom: 1rem;
+        }
+
+        .evolution-side.early .side-label { color: var(--accent-red); }
+        .evolution-side.current .side-label { color: var(--accent-teal); }
+
+        .evolution-side ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .evolution-side ul li {
+            padding: 0.5rem 0;
+            line-height: 1.7;
+            font-size: 0.93rem;
+            position: relative;
+            padding-left: 1.25rem;
+        }
+
+        .evolution-side.early ul li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .evolution-side.current ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: 700;
+        }
+
+        .evolution-divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+
+        .evolution-divider .arrow {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        /* ===== Situation Cards ===== */
+        .situation-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .situation-grid { grid-template-columns: 1fr; }
+        }
+
+        .situation-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .situation-card .sit-header {
+            padding: 1.25rem 1.5rem;
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .situation-card.sit-a .sit-header {
+            background: rgba(139,38,53,0.08);
+            color: var(--accent-red);
+        }
+
+        .situation-card.sit-b .sit-header {
+            background: rgba(26,95,106,0.08);
+            color: var(--accent-teal);
+        }
+
+        .situation-card .sit-body {
+            padding: 1.5rem;
+        }
+
+        .situation-card .sit-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .situation-card .sit-body ul li {
+            padding: 0.5rem 0 0.5rem 1.25rem;
+            position: relative;
+            line-height: 1.7;
+            font-size: 0.93rem;
+        }
+
+        .situation-card .sit-body ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .situation-card.sit-a .sit-body ul li::before { color: var(--accent-red); }
+        .situation-card.sit-b .sit-body ul li::before { color: var(--accent-teal); }
+
+        /* ===== Legal Basis ===== */
+        .legal-box {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .legal-box .law-title {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .legal-box .law-text {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1rem;
+            line-height: 2;
+            color: var(--text-dark);
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .legal-box .analysis-title {
+            font-weight: 700;
+            color: var(--accent-red);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-box .analysis-text {
+            font-size: 0.93rem;
+            line-height: 1.8;
+        }
+
+        /* ===== Conclusion Slide ===== */
+        .conclusion-slide {
+            background: linear-gradient(135deg, #1B2A4A 0%, #2C3E6B 40%, #1A3A5C 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -30%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(200,169,110,0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .conclusion-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .conclusion-inner h2 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            color: var(--gold);
+        }
+
+        .conclusion-points {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .conclusion-point {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .conclusion-point.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .conclusion-point .cp-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .conclusion-point .cp-text {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .conclusion-firm {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(200,169,110,0.3);
+            font-family: 'Noto Serif TC', serif;
+            color: var(--gold-light);
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== Divider Slide ===== */
+        .divider-slide {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            min-height: 50vh;
+        }
+
+        .divider-slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .divider-inner {
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .divider-inner .divider-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .divider-inner .divider-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+        }
+
+        /* ===== Image Slide ===== */
+        .image-slide {
+            background: #0D0D0D;
+            padding: 0;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            max-height: 100vh;
+            object-fit: contain;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .slide-section { padding: 70px 1rem 1rem; }
+            .content-card, .case-card, .legal-box { padding: 1.25rem; }
+            .section-number { font-size: 2rem; }
+            .nav-dots { display: none; }
+        }
+
+        /* ===== Progress Bar ===== */
+        .progress-bar {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            height: 2px;
+            background: var(--gold);
+            z-index: 999;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+
+        /* ===== Scroll indicator ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold-light);
+            opacity: 0.6;
+            animation: bounce 2s ease infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+        }
+
+        .scroll-indicator .arrow-down {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--gold-light);
+            border-bottom: 2px solid var(--gold-light);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* ===== Side Navigation (right) ===== */
+        .side-nav {
+            position: fixed;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .side-nav-item {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(200,169,110,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .side-nav-item.active {
+            background: var(--gold);
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .side-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="nav-bar">
+    <div class="logo">謝秉錡律師事務所</div>
+    <div class="nav-dots" id="navDots"></div>
+    <div class="slide-counter" id="slideCounter">1 / 17</div>
+</nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Side Navigation -->
+<div class="side-nav" id="sideNav"></div>
+
+<!-- ===== SLIDE 1: Hero ===== -->
+<section class="slide-section hero-slide" data-slide="1">
+    <div class="corner-decor tl"></div>
+    <div class="corner-decor tr"></div>
+    <div class="corner-decor bl"></div>
+    <div class="corner-decor br"></div>
+    <div class="slide-inner hero-content">
+        <div class="firm-badge fade-in-up">法律專題分析</div>
+        <h1 class="fade-in-up delay-1">
+            本約與預約之法律分析
+            <span>不動產定金收據之法律效力探討</span>
+        </h1>
+        <p class="subtitle fade-in-up delay-2">謝秉錡律師事務所</p>
+    </div>
+    <div class="scroll-indicator">
+        <span>SCROLL</span>
+        <div class="arrow-down"></div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 2: 案件事實 ===== -->
+<section class="slide-section section-slide" data-slide="2">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">01</div>
+            <div>
+                <h2 class="section-title">案件事實</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="content-card" style="border-left-color: var(--accent-teal);">
+            <ul>
+                <li>甲與乙建商訂立「不動產預定買賣契約書」，買受房屋</li>
+                <li>丙向甲簽立『買賣定金收據』</li>
+                <li>約定未來房屋過戶至甲名下後，甲應與丙簽立買賣契約書</li>
+                <li>丙已依『買賣定金收據』給付頭期款項</li>
+                <li>甲於建商交屋並將產權過戶至其名下後，逾期未依約與買方簽訂買賣契約</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 3: 爭議問題 ===== -->
+<section class="slide-section hero-slide" data-slide="3" style="min-height: 60vh;">
+    <div class="slide-inner" style="text-align: center;">
+        <div class="firm-badge" style="margin-bottom: 1.5rem;">核心爭點</div>
+        <h2 style="font-family: 'Noto Serif TC', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 2rem;">爭議問題</h2>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 600px; margin: 0 auto;">
+            <div style="background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.3); border-radius: 8px; padding: 1.25rem;">
+                <div style="color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem;">問題一</div>
+                <div style="font-size: 1.1rem; font-weight: 500;">本約與預約之區別</div>
+            </div>
+            <div style="background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.3); border-radius: 8px; padding: 1.25rem;">
+                <div style="color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-bottom: 0.5rem;">問題二</div>
+                <div style="font-size: 1.1rem; font-weight: 500;">丙如何主張權利</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 4: 判斷標準 ===== -->
+<section class="slide-section section-slide" data-slide="4">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">02</div>
+            <div>
+                <h2 class="section-title">判斷標準</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="content-card">
+            <div class="card-label">核心原則</div>
+            <h3>必要之點與履約細節之完整性</h3>
+            <ul>
+                <li>當事人是否已就契約「必要之點」（標的物與價金）達成合意</li>
+                <li>約定內容是否已達「無須另訂本約即可履行」之程度</li>
+                <li>付款方式是否明確約定（簽約款、用印款、完稅款、尾款）</li>
+                <li>所有權移轉登記時期、點交方式、稅費負擔是否約定</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 5: 最高法院判例 ===== -->
+<section class="slide-section section-slide" data-slide="5">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">03</div>
+            <div>
+                <h2 class="section-title">最高法院判例</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <div class="quote-mark">「</div>
+            <div class="quote-text">預約權利人僅得請求對方履行訂立本約之義務，不得逕依預定之本約內容請求履行</div>
+            <div class="quote-source">最高法院61年台上字第964號判例</div>
+        </div>
+        <div class="two-col">
+            <div class="content-card" style="border-left-color: var(--accent-red);">
+                <h3>預約之效力</h3>
+                <p>僅及於「請求訂立本約」</p>
+            </div>
+            <div class="content-card" style="border-left-color: var(--accent-red);">
+                <h3>不得為之</h3>
+                <p>不得直接請求履行本約之標的</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 6: 高等法院見解 ===== -->
+<section class="slide-section section-slide" data-slide="6">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">04</div>
+            <div>
+                <h2 class="section-title">高等法院見解</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="case-card">
+            <div class="case-id">台灣高等法院 高雄分院 101年度重上字第136號</div>
+            <div class="case-text">雖就買賣標的物及買賣總價已為約定，然就買賣價金應如何支付部分，雖約定買方可以配合賣方需求，惟實際應如何支付，則未有約定，難認兩造已就買賣價金之支付方式為約定</div>
+            <div class="case-conclusion">結論：定金收據為預約，並非本約</div>
+        </div>
+        <div class="case-card">
+            <div class="case-id">台灣高等法院 111年重上字第428號</div>
+            <div class="case-text">買賣價金簽約款、完稅款、尾款各期金額及日期均空白，而未約定，標的物如何移轉所有權登記並交付之契約細項，並未予記載，尚待進一步磋商、協議</div>
+            <div class="case-conclusion">結論：定金收據為預約，並非本約</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 7: 法院審查重點 ===== -->
+<section class="slide-section section-slide" data-slide="7">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">05</div>
+            <div>
+                <h2 class="section-title">法院審查重點</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="key-points">
+            <div class="key-point">
+                <div class="point-number">1</div>
+                <h4>是否約定另訂本約</h4>
+                <p>若收據明確記載「雙方同意於某年某月某日以前簽訂不動產買賣契約書」，且將該收據定位為「將來訂立買賣本約之張本」，則傾向認定為預約</p>
+            </div>
+            <div class="key-point">
+                <div class="point-number">2</div>
+                <h4>履約細節之約定程度</h4>
+                <p>若就「付款方式、所有權移轉登記時期、點交方式、稅費負擔」等具體履約細節尚未約定，尚待進一步磋商，則法院多認定其僅屬預約</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 8: 早期實務見解 ===== -->
+<section class="slide-section section-slide" data-slide="8">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">06</div>
+            <div>
+                <h2 class="section-title">早期實務見解</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="case-card">
+            <div class="case-id">台灣高等法院高雄分院101年重上字第136號判決</div>
+            <div class="case-text" style="font-size: 1rem;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        嚴格區分預約與本約
+                    </li>
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        強調「簽定金收據不等同簽買賣契約」
+                    </li>
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        雙方就總價1,100萬元之不動產簽訂定金收據
+                    </li>
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        買方並已交付部分款項
+                    </li>
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        法院認為定金收據僅為將來訂立本約之預約
+                    </li>
+                    <li style="padding: 0.4rem 0 0.4rem 1.5rem; position: relative;">
+                        <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                        不能因此即認買賣契約業已成立
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 9: 現行實務見解 ===== -->
+<section class="slide-section section-slide" data-slide="9">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">07</div>
+            <div>
+                <h2 class="section-title">現行實務見解</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="case-card" style="border-left: 4px solid var(--accent-teal);">
+            <div class="case-id" style="color: var(--accent-teal);">台灣台南地方法院111年重訴字第110號判決</div>
+            <div class="case-text" style="font-size: 1rem; line-height: 2;">若定金收據之內容已具備「買賣標的、買賣價金、付款方式及條件、稅費負擔、瑕疵擔保、履約之方式」等要素，縱使名為「定金收據」，亦應認定買賣契約（本約）已經成立</div>
+            <div class="case-conclusion" style="background: rgba(26,95,106,0.06); color: var(--accent-teal);">
+                本案價金：9,500,000元，買賣契約已成立
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 10: 實務見解之演變 ===== -->
+<section class="slide-section section-slide" data-slide="10">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">08</div>
+            <div>
+                <h2 class="section-title">實務見解之演變</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="evolution-container">
+            <div class="evolution-side early">
+                <div class="side-label">早期見解</div>
+                <ul>
+                    <li>嚴格區分預約與本約</li>
+                    <li>定金收據 ≠ 買賣契約</li>
+                    <li>需另訂本約方能請求履行</li>
+                    <li>重視形式名稱</li>
+                    <li>認定為預約即無法請求履行</li>
+                </ul>
+            </div>
+            <div class="evolution-divider">
+                <div class="arrow">→</div>
+            </div>
+            <div class="evolution-side current">
+                <div class="side-label">現行見解</div>
+                <ul>
+                    <li>重視實質要件</li>
+                    <li>具備核心要素即成立</li>
+                    <li>縱名為定金收據亦可視為本約</li>
+                    <li>實質審查內容完整性</li>
+                    <li>縱名為定金收據亦可視為本約</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 11: 丙之權利主張 ===== -->
+<section class="slide-section section-slide" data-slide="11">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">09</div>
+            <div>
+                <h2 class="section-title">丙之權利主張</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="situation-grid">
+            <div class="situation-card sit-a">
+                <div class="sit-header">情況一：收據認定為預約</div>
+                <div class="sit-body">
+                    <ul>
+                        <li>丙可起訴請求甲與丙訂立買賣契約</li>
+                        <li>依民法第249條第3款規定</li>
+                        <li>請求加倍返還所受之定金</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="situation-card sit-b">
+                <div class="sit-header">情況二：收據認定為本約</div>
+                <div class="sit-body">
+                    <ul>
+                        <li>丙得直接請求甲履行買賣契約</li>
+                        <li>請求移轉房屋所有權</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 12: 法律依據 ===== -->
+<section class="slide-section section-slide" data-slide="12">
+    <div class="slide-inner">
+        <div class="section-header">
+            <div class="section-number">10</div>
+            <div>
+                <h2 class="section-title">法律依據</h2>
+                <div class="section-divider"></div>
+            </div>
+        </div>
+        <div class="legal-box">
+            <div class="law-title">民法第249條（定金之效力）</div>
+            <div class="law-text">第3款：收受定金之一方，如不能履行其契約時，應加倍返還其所受之定金。</div>
+            <div class="analysis-title">要件分析</div>
+            <div class="analysis-text">
+                <div style="padding: 0.5rem 0 0.5rem 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                    可歸責於賣方之事由
+                </div>
+                <div style="padding: 0.5rem 0 0.5rem 1.5rem; position: relative;">
+                    <span style="position: absolute; left: 0; color: var(--accent-red); font-weight: 700;">▸</span>
+                    致無法簽訂本約（預約目的無法達成）
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SLIDE 13: 結論 ===== -->
+<section class="slide-section conclusion-slide" data-slide="13">
+    <div class="slide-inner conclusion-inner">
+        <h2>結論</h2>
+        <div class="conclusion-points">
+            <div class="conclusion-point">
+                <div class="cp-icon">1</div>
+                <div class="cp-text">定金收據之法律定性，影響丙之救濟途徑</div>
+            </div>
+            <div class="conclusion-point">
+                <div class="cp-icon">2</div>
+                <div class="cp-text">認定為預約：丙得請求訂立本約，或請求加倍返還定金</div>
+            </div>
+            <div class="conclusion-point">
+                <div class="cp-icon">3</div>
+                <div class="cp-text">認定為本約：丙得直接請求履行買賣契約</div>
+            </div>
+            <div class="conclusion-point">
+                <div class="cp-icon">4</div>
+                <div class="cp-text">法院審查重點在於「必要之點」及「履約細節」之完整性</div>
+            </div>
+        </div>
+        <div class="conclusion-firm">謝秉錡律師事務所</div>
+    </div>
+</section>
+
+<script>
+    // ===== Intersection Observer for animations =====
+    const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                
+                // Animate conclusion points
+                if (entry.target.closest('.conclusion-slide')) {
+                    const points = entry.target.querySelectorAll('.conclusion-point');
+                    points.forEach((p, i) => {
+                        setTimeout(() => p.classList.add('visible'), i * 200);
+                    });
+                }
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.slide-inner').forEach(el => observer.observe(el));
+
+    // ===== Slide tracking =====
+    const sections = document.querySelectorAll('.slide-section');
+    const navDots = document.getElementById('navDots');
+    const sideNav = document.getElementById('sideNav');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+
+    // Create nav dots and side nav items
+    sections.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'nav-dot';
+        dot.addEventListener('click', () => sections[i].scrollIntoView({ behavior: 'smooth' }));
+        navDots.appendChild(dot);
+
+        const sideItem = document.createElement('button');
+        sideItem.className = 'side-nav-item';
+        sideItem.addEventListener('click', () => sections[i].scrollIntoView({ behavior: 'smooth' }));
+        sideNav.appendChild(sideItem);
+    });
+
+    const navDotItems = navDots.querySelectorAll('.nav-dot');
+    const sideNavItems = sideNav.querySelectorAll('.side-nav-item');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const idx = Array.from(sections).indexOf(entry.target);
+                navDotItems.forEach((d, i) => d.classList.toggle('active', i === idx));
+                sideNavItems.forEach((d, i) => d.classList.toggle('active', i === idx));
+                slideCounter.textContent = `${idx + 1} / ${sections.length}`;
+            }
+        });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // Progress bar
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        progressBar.style.width = progress + '%';
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const currentActive = Array.from(navDotItems).findIndex(d => d.classList.contains('active'));
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+            e.preventDefault();
+            const next = Math.min(currentActive + 1, sections.length - 1);
+            sections[next].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = Math.max(currentActive - 1, 0);
+            sections[prev].scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+</script>
+
+</body>
+</html>
